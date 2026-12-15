@@ -1,0 +1,6 @@
+{
+  "name": "EquiSim Pro — 3D Equestrian Training Simulator",
+  "description": "Interactive 3D first-person equestrian training simulator with modular rider input sensors, biomechanical gait state machine, procedural horse kinematics, indoor arena, and 6 progressive training lessons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
