@@ -110,7 +110,10 @@ export const useSimulatorStore = create<SimulatorStoreState>((set) => ({
   lessonRecords: TrainingStorage.loadRecords(),
   latestReport: null,
 
-  hardwarePanelOpen: true,
+  hardwarePanelOpen:
+    typeof window !== 'undefined'
+      ? window.innerWidth >= 768 && window.innerHeight >= 560
+      : true,
   simulatorMonitorOpen: false,
   settingsModalOpen: false,
 

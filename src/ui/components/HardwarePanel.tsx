@@ -52,7 +52,7 @@ export function HardwarePanel({
       </button>
 
       {isOpen && (
-        <div className="w-[min(340px,calc(100vw-1.75rem))] rounded-b-lg rounded-tl-lg border border-slate-700/70 bg-[#0d131b]/92 p-3.5 text-xs text-slate-200 shadow-2xl">
+        <div className="max-h-[calc(100dvh-10.5rem)] w-[min(340px,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-b-lg rounded-tl-lg border border-slate-700/70 bg-[#0d131b]/94 p-3 text-xs text-slate-200 shadow-2xl sm:p-3.5 xl:max-h-none xl:overflow-visible">
           <div className="mb-2.5 flex items-center justify-between border-b border-slate-800 pb-2">
             <span className="text-[11px] font-medium text-slate-400">
               {isMock ? '模拟传感器通道 (0.00 – 1.00)' : '实时硬件监测（只读）'}
@@ -130,7 +130,7 @@ export function HardwarePanel({
                       forwardLean: 0.36,
                     })
                   }
-                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1.5 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap sm:py-1"
                 >
                   慢步推进
                 </button>
@@ -145,7 +145,7 @@ export function HardwarePanel({
                       forwardLean: 0.44,
                     })
                   }
-                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1.5 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap sm:py-1"
                 >
                   快步推进
                 </button>
@@ -160,7 +160,7 @@ export function HardwarePanel({
                       forwardLean: 0.48,
                     })
                   }
-                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1.5 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap sm:py-1"
                 >
                   跑步发进
                 </button>
@@ -174,7 +174,7 @@ export function HardwarePanel({
                       rightLeg: 0.45,
                     })
                   }
-                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1.5 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap sm:py-1"
                 >
                   左缰转向
                 </button>
@@ -188,7 +188,7 @@ export function HardwarePanel({
                       rightLeg: 0.25,
                     })
                   }
-                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+                  className="rounded border border-slate-700/80 bg-slate-800/70 px-2 py-1.5 text-[11px] text-slate-200 hover:bg-slate-700 whitespace-nowrap sm:py-1"
                 >
                   右缰转向
                 </button>
@@ -203,7 +203,7 @@ export function HardwarePanel({
                       forwardLean: 0.28,
                     })
                   }
-                  className="rounded border border-amber-700/60 bg-amber-950/50 px-2 py-1 text-[11px] text-amber-200 hover:bg-amber-900/60 whitespace-nowrap"
+                  className="rounded border border-amber-700/60 bg-amber-950/50 px-2 py-1.5 text-[11px] text-amber-200 hover:bg-amber-900/60 whitespace-nowrap sm:py-1"
                 >
                   双缰立定
                 </button>
@@ -221,7 +221,7 @@ export function HardwarePanel({
                     forwardLean: 0.78,
                   })
                 }
-                className="mt-1.5 w-full rounded border border-[#d99b52]/50 bg-[#d99b52]/15 px-2 py-1 text-[11px] font-medium text-[#f0be7d] hover:bg-[#d99b52]/25"
+                className="mt-1.5 w-full rounded border border-[#d99b52]/50 bg-[#d99b52]/15 px-2 py-1.5 text-[11px] font-medium text-[#f0be7d] hover:bg-[#d99b52]/25 sm:py-1"
               >
                 两步轻骑坐 · 起跳准备姿势
               </button>

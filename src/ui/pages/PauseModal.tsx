@@ -22,9 +22,9 @@ export function PauseModal({
       role="dialog"
       aria-modal="true"
       aria-label="训练已暂停与参数设置"
-      className="pointer-events-auto fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4"
+      className="pointer-events-auto fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-3 sm:p-4"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-700/80 bg-[#101722] p-6 text-slate-100 shadow-2xl">
+      <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-xl border border-slate-700/80 bg-[#101722] p-4 text-slate-100 shadow-2xl sm:p-6">
         <h2 className="font-display text-xl font-bold">训练已暂停</h2>
         <p className="mt-1 text-xs text-slate-400">
           可调整第一人称视角稳定度、缰绳灵敏度或查看调试视角。

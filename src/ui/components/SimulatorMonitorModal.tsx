@@ -22,9 +22,9 @@ export function SimulatorMonitorModal({
       role="dialog"
       aria-modal="true"
       aria-label="机械模拟马运动指令监控"
-      className="pointer-events-auto fixed inset-0 z-40 flex items-center justify-center bg-black/55 p-4"
+      className="pointer-events-auto fixed inset-0 z-40 flex items-center justify-center bg-black/55 p-3 sm:p-4"
     >
-      <div className="w-full max-w-lg rounded-xl border border-slate-700/80 bg-[#101620] p-5 text-slate-100 shadow-2xl">
+      <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-xl border border-slate-700/80 bg-[#101620] p-4 text-slate-100 shadow-2xl sm:p-5">
         <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
             <h2 className="font-display text-lg font-semibold">机械模拟马接口监控</h2>
@@ -53,7 +53,7 @@ export function SimulatorMonitorModal({
         </div>
 
         {command ? (
-          <div className="grid grid-cols-3 gap-2.5 text-xs">
+          <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-3">
             <div className="rounded-lg border border-slate-800 bg-[#0b1017] p-3">
               <div className="text-slate-400">垂向起伏 Heave</div>
               <div className="mt-1 font-mono-tabular text-base font-semibold text-[#d99b52]">
@@ -97,7 +97,7 @@ export function SimulatorMonitorModal({
           </div>
         )}
 
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-800 pt-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800 pt-3">
           {isSafeStopped ? (
             <button
               type="button"

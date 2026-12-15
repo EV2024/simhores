@@ -44,7 +44,7 @@ export default function App() {
   }, [runtime]);
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#0d1218]">
+    <main className="relative h-[100dvh] w-full overflow-hidden bg-[#0d1218]">
       {/* Isolated WebGL canvas container (never torn down on HUD state updates) */}
       <div
         ref={canvasMountRef}

@@ -24,12 +24,13 @@ export function TrainingReportPage({
       : null;
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-30 flex items-center justify-center overflow-y-auto bg-[#0a0f16]/90 p-6">
-      <div className="w-full max-w-3xl rounded-xl border border-slate-700/70 bg-[#101722] p-6 text-slate-100 shadow-2xl">
+    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/90">
+      <div className="flex min-h-full items-center justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
+      <div className="w-full max-w-3xl rounded-xl border border-slate-700/70 bg-[#101722] p-4 text-slate-100 shadow-2xl sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
             <div className="text-xs font-medium text-[#d99b52]">训练结束评估报告</div>
-            <h1 className="mt-1 font-display text-2xl font-bold">{report.lessonTitle}</h1>
+            <h1 className="mt-1 font-display text-xl font-bold sm:text-2xl">{report.lessonTitle}</h1>
             <p className="mt-1 text-xs text-slate-300">{report.summary}</p>
           </div>
 
@@ -136,6 +137,7 @@ export function TrainingReportPage({
             </button>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

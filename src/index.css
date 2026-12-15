@@ -11,13 +11,15 @@
   body,
   #root {
     width: 100%;
-    height: 100%;
+    height: 100dvh;
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
     background-color: #0d1218;
     color: #f1f5f9;
     overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -30,21 +32,28 @@
   font-variant-numeric: tabular-nums;
 }
 
+button,
+input[type='range'],
+label {
+  touch-action: manipulation;
+}
+
 /* Custom range slider for equestrian hardware simulation controls */
 input[type='range'].equi-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(148, 163, 184, 0.22);
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.24);
   outline: none;
+  touch-action: none;
 }
 
 input[type='range'].equi-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #d99b52;
   border: 2px solid #0f141c;
@@ -52,10 +61,24 @@ input[type='range'].equi-slider::-webkit-slider-thumb {
 }
 
 input[type='range'].equi-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #d99b52;
   border: 2px solid #0f141c;
   cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  input[type='range'].equi-slider {
+    height: 6px;
+  }
+  input[type='range'].equi-slider::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+  }
+  input[type='range'].equi-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+  }
 }

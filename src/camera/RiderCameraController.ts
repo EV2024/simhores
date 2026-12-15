@@ -60,16 +60,22 @@ export class RiderCameraController {
    */
   updateTitleTour(dt: number, horsePos: { x: number; z: number }): void {
     this.tourAngle += dt * 0.18;
-    const radius = 5.4;
+    const isPortrait = this.camera.aspect < 0.9;
+    const radius = isPortrait
+      ? 5.4 + Math.min(2.2, (0.9 - this.camera.aspect) * 4.2)
+      : 5.4;
     const camX = horsePos.x + Math.sin(this.tourAngle) * radius;
     const camZ = horsePos.z - Math.cos(this.tourAngle) * radius;
-    const camY = 2.25 + Math.sin(this.tourAngle * 1.2) * 0.12;
+    const camY = (isPortrait ? 2.15 : 2.25) + Math.sin(this.tourAngle * 1.2) * 0.12;
 
     this.camera.up.set(0, 1, 0);
     this.camera.position.set(camX, camY, camZ);
-    this.camera.lookAt(horsePos.x, 1.32, horsePos.z - 0.25);
-    if (Math.abs(this.camera.fov - 52) > 0.1) {
-      this.camera.fov = THREE.MathUtils.damp(this.camera.fov, 52, 5, dt);
+    this.camera.lookAt(horsePos.x, isPortrait ? 1.05 : 1.32, horsePos.z - 0.25);
+    const targetTourFov = isPortrait
+      ? 52 + Math.min(18, (0.9 - this.camera.aspect) * 34)
+      : 52;
+    if (Math.abs(this.camera.fov - targetTourFov) > 0.1) {
+      this.camera.fov = THREE.MathUtils.damp(this.camera.fov, targetTourFov, 5, dt);
       this.camera.updateProjectionMatrix();
     }
   }
@@ -172,8 +178,10 @@ export class RiderCameraController {
     this.currentRoll = THREE.MathUtils.damp(this.currentRoll, targetRoll, 10, safeDt);
     this.camera.rotateZ(this.currentRoll);
 
-    // Subtle speed FOV expansion (68° halt -> 73° canter/jump)
-    const targetFov = 68 + Math.min(5.0, motion.speed * 0.68);
+    // Subtle speed FOV expansion (68° halt -> 73° canter/jump), plus portrait aspect compensation
+    const portraitBoost =
+      this.camera.aspect < 1 ? Math.min(16, (1 - this.camera.aspect) * 28) : 0;
+    const targetFov = 68 + portraitBoost + Math.min(5.0, motion.speed * 0.68);
     if (Math.abs(this.currentFov - targetFov) > 0.05) {
       this.currentFov = THREE.MathUtils.damp(this.currentFov, targetFov, 6, safeDt);
       this.camera.fov = this.currentFov;

@@ -67,7 +67,11 @@ export function TrainingHudPage({
   onFinishEarly,
   onExit,
 }: TrainingHudPageProps) {
-  const [objectivesOpen, setObjectivesOpen] = useState(true);
+  const [objectivesOpen, setObjectivesOpen] = useState(
+    () =>
+      typeof window === 'undefined' ||
+      (window.innerWidth >= 768 && window.innerHeight >= 560)
+  );
   const lesson = getLessonDefinition(lessonId);
   const completedCount = objectives.filter((o) => o.completed).length;
 
@@ -79,45 +83,45 @@ export function TrainingHudPage({
       : 'WebSocket';
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3.5 md:p-4">
+    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-4">
       {/* TOP BAR: Lesson, Device Status, Timer & Objective Tracker */}
-      <div className="flex items-start justify-between gap-4">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-lg border border-slate-700/60 bg-[#0d131b]/88 px-3.5 py-2 text-xs shadow-lg">
-          <div>
-            <div className="font-display text-sm font-semibold text-slate-100">
+      <div className="relative flex items-start justify-between gap-2 md:gap-4">
+        <div className="pointer-events-auto flex min-w-0 items-center gap-2 rounded-lg border border-slate-700/60 bg-[#0d131b]/88 px-2.5 py-1.5 text-xs shadow-lg sm:gap-3 sm:px-3.5 sm:py-2">
+          <div className="min-w-0">
+            <div className="truncate font-display text-xs font-semibold text-slate-100 sm:text-sm">
               {lesson.number} · {lesson.title}
             </div>
-            <div className="mt-0.5 text-[11px] text-slate-400">
+            <div className="mt-0.5 truncate text-[10px] text-slate-400 sm:text-[11px]">
               <span>{deviceText}</span>
-              <span className="mx-1.5 text-slate-600" aria-hidden="true">·</span>
+              <span className="mx-1 text-slate-600 sm:mx-1.5" aria-hidden="true">·</span>
               <span className={deviceStatus === 'connected' ? 'text-emerald-400' : 'text-amber-300'}>
                 {deviceStatus === 'connected' ? '在线' : deviceStatus}
               </span>
             </div>
           </div>
 
-          <div className="h-6 w-px bg-slate-800" aria-hidden="true" />
+          <div className="h-6 w-px shrink-0 bg-slate-800" aria-hidden="true" />
 
-          <div className="text-right">
-            <div className="text-[10px] text-slate-400">训练计时</div>
-            <div className="font-mono-tabular text-sm font-semibold text-slate-100">
+          <div className="shrink-0 text-right">
+            <div className="text-[9px] text-slate-400 sm:text-[10px]">计时</div>
+            <div className="font-mono-tabular text-xs font-semibold text-slate-100 sm:text-sm">
               {formatTimer(elapsedSec)}
             </div>
           </div>
         </div>
 
         {/* Compact Objectives Panel (Top-Right) */}
-        <div className="pointer-events-auto flex flex-col items-end">
+        <div className="pointer-events-auto relative flex shrink-0 flex-col items-end">
           <button
             type="button"
             onClick={() => setObjectivesOpen((v) => !v)}
-            className="rounded-lg border border-slate-700/60 bg-[#0d131b]/88 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-[#141d28] whitespace-nowrap"
+            className="rounded-lg border border-slate-700/60 bg-[#0d131b]/88 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-[#141d28] whitespace-nowrap sm:px-3 sm:text-xs"
           >
-            课程目标 ({completedCount}/{objectives.length})
+            <span className="hidden sm:inline">课程</span>目标 ({completedCount}/{objectives.length})
           </button>
 
           {objectivesOpen && objectives.length > 0 && (
-            <div className="mt-1.5 w-[min(16rem,calc(100vw-8rem))] rounded-lg border border-slate-700/60 bg-[#0d131b]/88 p-2.5 text-[11px] shadow-lg">
+            <div className="absolute top-full right-0 z-30 mt-1.5 w-[min(16rem,calc(100vw-1.5rem))] rounded-lg border border-slate-700/60 bg-[#0d131b]/94 p-2.5 text-[11px] shadow-xl">
               <ul className="space-y-1.5">
                 {objectives.map((obj) => (
                   <li
@@ -140,8 +144,12 @@ export function TrainingHudPage({
         </div>
       </div>
 
-      {/* MIDDLE FLANKS: Left & Right Rein/Stirrup/Aid Telemetry (keeps center 85%+ clear) */}
-      <div className="flex items-center justify-between">
+      {/* MIDDLE FLANKS: Left & Right Rein/Stirrup/Aid Telemetry (auto-yields on mobile/landscape when hardware drawer is open) */}
+      <div
+        className={`items-center justify-between ${
+          hardwarePanelOpen ? 'hidden [@media(min-width:768px)_and_(min-height:560px)]:flex' : 'flex'
+        }`}
+      >
         <ReinStirrupGauge
           side="left"
           reinValue={processedInput.leftRein}
@@ -158,42 +166,46 @@ export function TrainingHudPage({
         />
       </div>
 
-      {/* BOTTOM REGION: Gait/Speed/Prompt (Center-Left) + Controls & Hardware Drawer (Bottom-Right) */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      {/* BOTTOM REGION: Gait/Speed/Prompt + Controls & Hardware Drawer */}
+      <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-3">
         {/* Bottom Gait & Speed Telemetry + Live Coaching Prompt */}
-        <div className="pointer-events-auto max-w-xl rounded-lg border border-slate-700/60 bg-[#0d131b]/88 px-4 py-2.5 shadow-lg">
-          <div className="flex flex-wrap items-center gap-4">
+        <div
+          className={`pointer-events-auto w-full rounded-lg border border-slate-700/60 bg-[#0d131b]/88 px-3 py-2 shadow-lg sm:px-4 sm:py-2.5 md:w-auto md:max-w-xl ${
+            hardwarePanelOpen ? 'hidden md:block' : 'block'
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <div>
               <div className="text-[10px] text-slate-400">当前步态 Gait</div>
-              <div className="font-display text-base font-bold text-[#d99b52]">
+              <div className="font-display text-sm font-bold text-[#d99b52] sm:text-base">
                 {getGaitLabel(motionState.gait)}
               </div>
             </div>
 
-            <div className="h-7 w-px bg-slate-800" aria-hidden="true" />
+            <div className="h-6 w-px bg-slate-800 sm:h-7" aria-hidden="true" />
 
             <div>
               <div className="text-[10px] text-slate-400">速度 Speed</div>
-              <div className="font-mono-tabular text-base font-semibold text-slate-100">
-                {motionState.speed.toFixed(1)} <span className="text-xs text-slate-400">m/s</span>
+              <div className="font-mono-tabular text-sm font-semibold text-slate-100 sm:text-base">
+                {motionState.speed.toFixed(1)} <span className="text-[11px] text-slate-400 sm:text-xs">m/s</span>
               </div>
             </div>
 
-            <div className="h-7 w-px bg-slate-800" aria-hidden="true" />
+            <div className="h-6 w-px bg-slate-800 sm:h-7" aria-hidden="true" />
 
             <div>
               <div className="text-[10px] text-slate-400">节律 Freq</div>
-              <div className="font-mono-tabular text-sm font-medium text-slate-200">
+              <div className="font-mono-tabular text-xs font-medium text-slate-200 sm:text-sm">
                 {motionState.gaitFrequency.toFixed(2)} Hz
               </div>
             </div>
 
             {motionState.jumpPhase !== 'NONE' && (
               <>
-                <div className="h-7 w-px bg-slate-800" aria-hidden="true" />
+                <div className="h-6 w-px bg-slate-800 sm:h-7" aria-hidden="true" />
                 <div>
-                  <div className="text-[10px] text-amber-300">跳跃阶段 Jump</div>
-                  <div className="font-mono-tabular text-sm font-semibold text-amber-200">
+                  <div className="text-[10px] text-amber-300">跳跃 Jump</div>
+                  <div className="font-mono-tabular text-xs font-semibold text-amber-200 sm:text-sm">
                     {motionState.jumpPhase}
                   </div>
                 </div>
@@ -201,13 +213,13 @@ export function TrainingHudPage({
             )}
           </div>
 
-          <div className="mt-2 border-t border-slate-800 pt-1.5 text-xs text-slate-300">
+          <div className="mt-1.5 border-t border-slate-800 pt-1.5 text-[11px] leading-snug text-slate-300 sm:mt-2 sm:text-xs">
             教练提示：{coachingHint}
           </div>
         </div>
 
         {/* Bottom-Right Expandable Hardware Panel + Action Buttons */}
-        <div className="flex max-w-full flex-col items-end gap-2">
+        <div className="flex w-full flex-col items-end gap-1.5 md:w-auto md:gap-2">
           <HardwarePanel
             runtime={runtime}
             rawInput={rawInput}
@@ -217,7 +229,7 @@ export function TrainingHudPage({
             deviceType={deviceType}
           />
 
-          <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-end gap-1.5 rounded-lg border border-slate-700/60 bg-[#0d131b]/90 p-1.5 shadow-lg">
+          <div className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-lg border border-slate-700/60 bg-[#0d131b]/90 p-1 shadow-lg sm:w-auto sm:justify-end sm:gap-1.5 sm:p-1.5">
             <button
               type="button"
               onClick={() => runtime.applySettings({ audioMuted: !settings.audioMuted })}
@@ -234,35 +246,35 @@ export function TrainingHudPage({
             <button
               type="button"
               onClick={onOpenMonitor}
-              className="flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap"
+              className="flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap sm:px-2.5 sm:text-xs"
             >
               <Activity className="h-3.5 w-3.5 text-sky-400" />
-              <span>机械马监控</span>
+              <span><span className="hidden sm:inline">机械马</span>监控</span>
             </button>
 
             <button
               type="button"
               onClick={onPause}
-              className="flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap"
+              className="flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-slate-800 whitespace-nowrap sm:px-2.5 sm:text-xs"
             >
               <Pause className="h-3.5 w-3.5" />
-              <span>暂停 / 设置</span>
+              <span><span className="hidden sm:inline">暂停 / </span>设置</span>
             </button>
 
             <button
               type="button"
               onClick={onFinishEarly}
-              className="flex items-center gap-1 rounded-md bg-emerald-700/80 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-emerald-600 whitespace-nowrap"
+              className="flex items-center gap-1 rounded-md bg-emerald-700/80 px-2 py-1.5 text-[11px] font-medium text-white hover:bg-emerald-600 whitespace-nowrap sm:px-2.5 sm:text-xs"
             >
               <Flag className="h-3.5 w-3.5" />
-              <span>结算报告</span>
+              <span><span className="hidden sm:inline">结算</span>报告</span>
             </button>
 
             <button
               type="button"
               onClick={onExit}
               aria-label="退出训练"
-              className="flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-950/60 whitespace-nowrap"
+              className="flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium text-rose-300 hover:bg-rose-950/60 whitespace-nowrap sm:px-2.5 sm:text-xs"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>退出</span>

@@ -20,11 +20,11 @@ export function ReinStirrupGauge({
 
   return (
     <div
-      className="w-28 rounded-lg border border-slate-700/60 bg-[#0d131b]/88 p-2.5 text-slate-200 shadow-lg"
+      className="w-[88px] rounded-lg border border-slate-700/60 bg-[#0d131b]/88 p-1.5 text-slate-200 shadow-lg sm:w-28 sm:p-2.5"
       aria-label={isLeft ? '左侧传感器仪表' : '右侧传感器仪表'}
     >
-      <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-400">
-        <span>{isLeft ? '左侧信号' : '右侧信号'}</span>
+      <div className="mb-1.5 flex items-center justify-between text-[10px] font-medium text-slate-400 sm:mb-2 sm:text-[11px]">
+        <span>{isLeft ? '左侧' : '右侧'}<span className="hidden sm:inline">信号</span></span>
         {turnAid > 0.08 && (
           <span className="font-mono-tabular text-[#d99b52]">
             {isLeft ? '←' : '→'} {Math.round(turnAid * 100)}%
@@ -33,9 +33,9 @@ export function ReinStirrupGauge({
       </div>
 
       {/* Rein Tension */}
-      <div className="mb-2">
-        <div className="mb-1 flex items-center justify-between text-[11px]">
-          <span className="text-slate-300">{isLeft ? '左缰拉力' : '右缰拉力'}</span>
+      <div className="mb-1.5 sm:mb-2">
+        <div className="mb-0.5 flex items-center justify-between text-[10px] sm:mb-1 sm:text-[11px]">
+          <span className="text-slate-300">{isLeft ? '左缰' : '右缰'}<span className="hidden sm:inline">拉力</span></span>
           <span className="font-mono-tabular text-slate-100">{reinPct}%</span>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-sm bg-slate-800">
@@ -50,9 +50,9 @@ export function ReinStirrupGauge({
       </div>
 
       {/* Stirrup Pressure */}
-      <div className="mb-2">
-        <div className="mb-1 flex items-center justify-between text-[11px]">
-          <span className="text-slate-300">{isLeft ? '左镫压力' : '右镫压力'}</span>
+      <div className="mb-1.5 sm:mb-2">
+        <div className="mb-0.5 flex items-center justify-between text-[10px] sm:mb-1 sm:text-[11px]">
+          <span className="text-slate-300">{isLeft ? '左镫' : '右镫'}<span className="hidden sm:inline">压力</span></span>
           <span className="font-mono-tabular text-slate-100">{stirrupPct}%</span>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-sm bg-slate-800">
@@ -65,8 +65,8 @@ export function ReinStirrupGauge({
 
       {/* Leg Aid */}
       <div>
-        <div className="mb-1 flex items-center justify-between text-[11px]">
-          <span className="text-slate-300">{isLeft ? '左腿辅助' : '右腿辅助'}</span>
+        <div className="mb-0.5 flex items-center justify-between text-[10px] sm:mb-1 sm:text-[11px]">
+          <span className="text-slate-300">{isLeft ? '左腿' : '右腿'}<span className="hidden sm:inline">辅助</span></span>
           <span className="font-mono-tabular text-slate-400">{legPct}%</span>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-sm bg-slate-800">

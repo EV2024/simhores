@@ -22,10 +22,11 @@ export function LessonSelectPage({
   };
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-30 flex items-center justify-center overflow-y-auto bg-[#0a0f16]/88 p-6">
-      <div className="w-full max-w-5xl rounded-xl border border-slate-700/70 bg-[#101722] p-6 text-slate-100 shadow-2xl">
-        <div className="mb-5 flex items-center justify-between border-b border-slate-800 pb-4">
-          <div className="flex items-center gap-3">
+    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/90">
+      <div className="flex min-h-full items-center justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
+      <div className="w-full max-w-5xl rounded-xl border border-slate-700/70 bg-[#101722] p-4 text-slate-100 shadow-2xl sm:p-6">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onBack}
@@ -35,7 +36,7 @@ export function LessonSelectPage({
               <span>返回主菜单</span>
             </button>
             <div>
-              <h1 className="font-display text-xl font-bold">室内基础马术训练课程</h1>
+              <h1 className="font-display text-lg font-bold sm:text-xl">室内基础马术训练课程</h1>
               <p className="text-xs text-slate-400">
                 共 6 节渐进式训练课程 · 从传感器校准、步态转换到障碍跨越
               </p>
@@ -97,6 +98,7 @@ export function LessonSelectPage({
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );
