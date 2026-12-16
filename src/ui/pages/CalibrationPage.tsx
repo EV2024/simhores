@@ -30,9 +30,9 @@ export function CalibrationPage({
   onBack,
 }: CalibrationPageProps) {
   return (
-    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/90">
+    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/45">
       <div className="flex min-h-full items-center justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
-      <div className="w-full max-w-4xl rounded-xl border border-slate-700/70 bg-[#101722] p-4 text-slate-100 shadow-2xl sm:p-6">
+      <div className="w-full max-w-4xl rounded-xl border border-slate-500/40 bg-[#101722]/72 p-4 text-slate-100 shadow-xl [text-shadow:0_1px_2px_rgba(0,0,0,0.65)] sm:p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -80,7 +80,7 @@ export function CalibrationPage({
             return (
               <div
                 key={key}
-                className="grid grid-cols-1 items-center gap-3 rounded-lg border border-slate-800 bg-[#0b1017] p-3 md:grid-cols-12"
+                className="grid grid-cols-1 items-center gap-3 rounded-lg border border-slate-600/40 bg-[#0b1017]/52 p-3 md:grid-cols-12"
               >
                 <div className="md:col-span-3">
                   <div className="text-xs font-semibold text-slate-100">{label}</div>

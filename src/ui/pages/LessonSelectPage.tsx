@@ -22,9 +22,9 @@ export function LessonSelectPage({
   };
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/90">
+    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/45">
       <div className="flex min-h-full items-center justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
-      <div className="w-full max-w-5xl rounded-xl border border-slate-700/70 bg-[#101722] p-4 text-slate-100 shadow-2xl sm:p-6">
+      <div className="w-full max-w-5xl rounded-xl border border-slate-500/40 bg-[#101722]/70 p-4 text-slate-100 shadow-xl [text-shadow:0_1px_2px_rgba(0,0,0,0.65)] sm:p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -57,8 +57,8 @@ export function LessonSelectPage({
                 key={lesson.id}
                 className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
                   isSelected
-                    ? 'border-[#d99b52]/80 bg-[#161f2c]'
-                    : 'border-slate-800 bg-[#0b1017] hover:border-slate-700'
+                    ? 'border-[#d99b52]/80 bg-[#161f2c]/65'
+                    : 'border-slate-600/40 bg-[#0b1017]/52 hover:border-slate-500/60'
                 }`}
               >
                 <div>

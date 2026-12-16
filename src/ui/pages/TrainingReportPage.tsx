@@ -24,9 +24,9 @@ export function TrainingReportPage({
       : null;
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/90">
+    <div className="pointer-events-auto fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-[#0a0f16]/48">
       <div className="flex min-h-full items-center justify-center p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
-      <div className="w-full max-w-3xl rounded-xl border border-slate-700/70 bg-[#101722] p-4 text-slate-100 shadow-2xl sm:p-6">
+      <div className="w-full max-w-3xl rounded-xl border border-slate-500/40 bg-[#101722]/72 p-4 text-slate-100 shadow-xl [text-shadow:0_1px_2px_rgba(0,0,0,0.65)] sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
             <div className="text-xs font-medium text-[#d99b52]">训练结束评估报告</div>
@@ -34,15 +34,15 @@ export function TrainingReportPage({
             <p className="mt-1 text-xs text-slate-300">{report.summary}</p>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b1017] px-4 py-2.5">
+          <div className="flex items-center gap-3 rounded-xl border border-slate-600/40 bg-[#0b1017]/52 px-4 py-2.5">
             <Trophy
-              className={`h-6 w-6 ${report.passed ? 'text-[#d99b52]' : 'text-slate-500'}`}
+              className={`h-6 w-6 ${report.passed ? 'text-[#f0b469]' : 'text-slate-400'}`}
             />
             <div>
-              <div className="text-[11px] text-slate-400">综合评分</div>
+              <div className="text-[11px] text-slate-300">综合评分</div>
               <div className="font-mono-tabular text-2xl font-bold text-slate-50">
                 {report.overallScore}
-                <span className="ml-1 text-xs font-normal text-slate-400">/ 100</span>
+                <span className="ml-1 text-xs font-normal text-slate-300">/ 100</span>
               </div>
             </div>
           </div>
@@ -50,40 +50,40 @@ export function TrainingReportPage({
 
         {/* Metrics Grid */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <div className="rounded-lg border border-slate-800 bg-[#0b1017] p-3">
-            <div className="text-[11px] text-slate-400">训练用时</div>
+          <div className="rounded-lg border border-slate-600/40 bg-[#0b1017]/52 p-3">
+            <div className="text-[11px] text-slate-300">训练用时</div>
             <div className="mt-1 font-mono-tabular text-lg font-semibold">
               {report.durationSec}s
             </div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0b1017] p-3">
-            <div className="text-[11px] text-slate-400">步态稳定性</div>
+          <div className="rounded-lg border border-slate-600/40 bg-[#0b1017]/52 p-3">
+            <div className="text-[11px] text-slate-300">步态稳定性</div>
             <div className="mt-1 font-mono-tabular text-lg font-semibold">
               {report.gaitStabilityScore}%
             </div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0b1017] p-3">
-            <div className="text-[11px] text-slate-400">缰绳柔顺度</div>
+          <div className="rounded-lg border border-slate-600/40 bg-[#0b1017]/52 p-3">
+            <div className="text-[11px] text-slate-300">缰绳柔顺度</div>
             <div className="mt-1 font-mono-tabular text-lg font-semibold">
               {report.reinSymmetryScore}%
             </div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0b1017] p-3">
-            <div className="text-[11px] text-slate-400">马镫平衡</div>
+          <div className="rounded-lg border border-slate-600/40 bg-[#0b1017]/52 p-3">
+            <div className="text-[11px] text-slate-300">马镫平衡</div>
             <div className="mt-1 font-mono-tabular text-lg font-semibold">
               {report.balanceScore}%
             </div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0b1017] p-3">
-            <div className="text-[11px] text-slate-400">目标完成度</div>
-            <div className="mt-1 font-mono-tabular text-lg font-semibold text-emerald-400">
+          <div className="rounded-lg border border-slate-600/40 bg-[#0b1017]/52 p-3">
+            <div className="text-[11px] text-slate-300">目标完成度</div>
+            <div className="mt-1 font-mono-tabular text-lg font-semibold text-emerald-300">
               {report.objectiveScore}%
             </div>
           </div>
         </div>
 
         {/* Recent Saved Training Records */}
-        <div className="mt-5 rounded-xl border border-slate-800 bg-[#0b1017] p-4">
+        <div className="mt-5 rounded-xl border border-slate-600/40 bg-[#0b1017]/52 p-4">
           <div className="mb-2.5 text-xs font-medium text-slate-300">
             最近训练存档记录（已自动保存至本地）
           </div>

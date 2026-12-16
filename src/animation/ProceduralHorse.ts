@@ -261,24 +261,52 @@ export function buildProceduralHorse(): ProceduralHorseRig {
   neckUpper.castShadow = true;
   neckMidPivot.add(neckUpper);
 
-  // Tapered flowing dorsal mane crest locks sweeping visibly along right crest
+  // Centered dorsal mane locks sweeping cleanly along the back crest (x = 0) from withers to poll
   const maneSegments: THREE.Mesh[] = [];
-  const maneLockGeo = track(new THREE.CylinderGeometry(0.010, 0.044, 0.20, 6));
-  for (let i = 0; i < 7; i++) {
-    const t = i / 6;
+  const maneLockGeo = track(new THREE.CylinderGeometry(0.008, 0.030, 0.125, 8));
+  maneLockGeo.translate(0, 0.055, 0);
+
+  const lowerCount = 5;
+  const upperCount = 4;
+  const totalMane = lowerCount + upperCount;
+
+  for (let i = 0; i < totalMane; i++) {
+    const t = i / (totalMane - 1);
     const lock = new THREE.Mesh(maneLockGeo, maneHairMat);
-    if (i < 4) {
-      const f = i / 3;
-      lock.position.set(0.072, 0.17 + f * 0.14, -0.02 - f * 0.20);
-      lock.rotation.set(-0.62, 0, -0.58);
+    lock.castShadow = true;
+
+    if (i < lowerCount) {
+      const f = i / (lowerCount - 1);
+      const L = 0.04 + f * 0.34;
+      const u = (L + 0.01) / 0.44;
+      const rZ = (0.195 + (0.132 - 0.195) * u) * 1.18;
+      const d = rZ - 0.012;
+      const angle = 0.68;
+      lock.position.set(
+        0,
+        L * Math.cos(angle) + d * Math.sin(angle),
+        -L * Math.sin(angle) + d * Math.cos(angle)
+      );
+      lock.rotation.set(0.74, 0, 0);
       neckBasePivot.add(lock);
     } else {
-      const f = (i - 4) / 2;
-      lock.position.set(0.064, 0.09 + f * 0.13, 0.00 - f * 0.12);
-      lock.rotation.set(-0.46, 0, -0.52);
+      const f = (i - lowerCount) / (upperCount - 1);
+      const L = 0.07 + f * 0.24;
+      const u = (L + 0.01) / 0.36;
+      const rZ = (0.132 + (0.092 - 0.132) * u) * 1.14;
+      const d = rZ - 0.010;
+      const angle = 0.48;
+      lock.position.set(
+        0,
+        L * Math.cos(angle) + d * Math.sin(angle),
+        -L * Math.sin(angle) + d * Math.cos(angle)
+      );
+      lock.rotation.set(0.92, 0, 0);
       neckMidPivot.add(lock);
     }
-    lock.scale.set(0.85, 0.90 + Math.sin(t * Math.PI) * 0.30, 1.45);
+
+    const archHeight = 0.84 + Math.sin(t * Math.PI) * 0.34;
+    lock.scale.set(0.65, archHeight, 1.85);
     maneSegments.push(lock);
   }
 

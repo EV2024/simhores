@@ -220,11 +220,11 @@ export class HorseAnimationController {
     rig.leftEarPivot.rotation.set(0.28 + earAlert + leftEarFlick * 0.5, 0.15 + leftEarFlick, 0.14);
     rig.rightEarPivot.rotation.set(0.28 + earAlert + rightEarFlick * 0.5, -0.15 - rightEarFlick, -0.14);
 
-    // 4. Flowing Mane & Tail Motion
+    // 4. Flowing Mane & Tail Motion (centered along dorsal neck crest)
     for (let i = 0; i < rig.maneSegments.length; i++) {
       const seg = rig.maneSegments[i];
-      const sway = Math.sin(phi * 2 - i * 0.45) * (0.04 + motion.speed * 0.015);
-      seg.rotation.z = -0.56 + sway;
+      const sway = Math.sin(phi * 2 - i * 0.45) * (0.02 + motion.speed * 0.015);
+      seg.rotation.z = sway;
     }
 
     const tailLift = motion.gait === 'CANTER' ? 0.35 : motion.gait === 'TROT' ? 0.2 : 0.05;
